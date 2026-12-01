@@ -8,7 +8,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -87,7 +86,7 @@ fun AuthProfileDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Perfil de Usuario Autenticado", fontWeight = FontWeight.Bold) },
+        title = { Text("Perfil de Usuario", fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Card(
@@ -96,7 +95,7 @@ fun AuthProfileDialog(
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text("Nombre:", fontWeight = FontWeight.Bold)
                         Text(user.displayName)
@@ -104,23 +103,10 @@ fun AuthProfileDialog(
                         Text("Correo Electrónico:", fontWeight = FontWeight.Bold)
                         Text(user.email)
 
-                        Text("Proveedor Delegado:", fontWeight = FontWeight.Bold)
+                        Text("Proveedor:", fontWeight = FontWeight.Bold)
                         Text(user.providerId)
-
-                        Text("ID Token / Sesión:", fontWeight = FontWeight.Bold)
-                        Text(
-                            text = user.idToken,
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.secondary,
-                            maxLines = 2
-                        )
                     }
                 }
-                Text(
-                    text = "✓ La aplicación delega las credenciales a Google sin guardar contraseñas en el dispositivo.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
             }
         },
         confirmButton = {

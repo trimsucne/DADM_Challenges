@@ -9,13 +9,11 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import org.json.JSONObject
 import java.io.InputStreamReader
 
-class AuthManager(private val context: Context) {
-
-    private val credentialManager = CredentialManager.create(context)
+class AuthManager(private val appContext: Context) {
 
     private fun getWebClientId(): String {
         return try {
-            val inputStream = context.assets.open("oauth_credentials.json")
+            val inputStream = appContext.assets.open("oauth_credentials.json")
             val jsonString = InputStreamReader(inputStream).readText()
             val json = JSONObject(jsonString)
 
@@ -42,13 +40,15 @@ class AuthManager(private val context: Context) {
         }
     }
 
-    suspend fun performGoogleSignIn(): Result<AuthUser> {
+    suspend fun performGoogleSignIn(activityContext: Context): Result<AuthUser> {
         val webClientId = getWebClientId()
         if (webClientId.isBlank() || webClientId.contains("YOUR_WEB_CLIENT_ID_HERE")) {
             return Result.failure(Exception("Web Client ID no configurado en assets/oauth_credentials.json"))
         }
 
         return try {
+            val credentialManager = CredentialManager.create(activityContext)
+
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setServerClientId(webClientId)
                 .setFilterByAuthorizedAccounts(false)
@@ -58,7 +58,7 @@ class AuthManager(private val context: Context) {
                 .addCredentialOption(googleIdOption)
                 .build()
 
-            val result = credentialManager.getCredential(context, request)
+            val result = credentialManager.getCredential(activityContext, request)
             val credential = result.credential
 
             if (credential is androidx.credentials.CustomCredential &&

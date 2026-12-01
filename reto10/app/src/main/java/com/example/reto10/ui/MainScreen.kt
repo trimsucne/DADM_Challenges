@@ -41,8 +41,8 @@ fun MainScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Reto 10: Autenticación Delegada", fontWeight = FontWeight.Bold)
-                        Text("Directorio Open Data + Google Sign-In", style = MaterialTheme.typography.labelSmall)
+                        Text("Evaluaciones Agropecuarias", fontWeight = FontWeight.Bold)
+                        Text("Dierectorio Open Data", style = MaterialTheme.typography.labelSmall)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -67,7 +67,7 @@ fun MainScreen(
             // Delegated Auth Banner (No passwords stored)
             DelegatedAuthBanner(
                 user = authUser,
-                onLoginClick = { authViewModel.loginWithGoogleDelegated() },
+                onLoginClick = { authViewModel.loginWithGoogleDelegated(context) },
                 onProfileClick = { mainViewModel.setShowAuthProfileDialog(true) }
             )
 

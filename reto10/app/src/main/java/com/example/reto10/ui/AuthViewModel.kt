@@ -1,6 +1,7 @@
 package com.example.reto10.ui
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.reto10.auth.AuthManager
@@ -23,9 +24,9 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val _statusMessage = MutableStateFlow<String?>(null)
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
 
-    fun loginWithGoogleDelegated() {
+    fun loginWithGoogleDelegated(context: Context) {
         viewModelScope.launch {
-            val result = authManager.performGoogleSignIn()
+            val result = authManager.performGoogleSignIn(context)
             result.onSuccess { user ->
                 _userState.update { user }
                 preferencesManager.saveUserSession(user.email, user.displayName)
